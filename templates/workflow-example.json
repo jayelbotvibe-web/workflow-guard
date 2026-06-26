@@ -1,0 +1,38 @@
+{
+  "name": "example-workflow",
+  "description": "Replace with your workflow description. Each phase needs: name, human_gate, optional gate_script, optional reference, optional trigger/output.",
+  "phases": [
+    {
+      "name": "Research",
+      "human_gate": "auto",
+      "gate_script": "python3 gates/check_research.py phase1_output.md",
+      "reference": "references/phase-1-research.md",
+      "trigger": "Workflow started",
+      "output": "phase1_output.md"
+    },
+    {
+      "name": "Draft",
+      "human_gate": "soft",
+      "gate_script": "python3 gates/validate_draft.py phase2_output.md",
+      "reference": "references/phase-2-draft.md",
+      "trigger": "Phase 1 complete",
+      "output": "phase2_output.md"
+    },
+    {
+      "name": "Review",
+      "human_gate": "hard",
+      "gate_script": null,
+      "reference": "references/phase-3-review.md",
+      "trigger": "Phase 2 complete",
+      "output": "phase3_output.md"
+    },
+    {
+      "name": "Publish",
+      "human_gate": "auto",
+      "gate_script": "python3 gates/check_publish.py",
+      "reference": "references/phase-4-publish.md",
+      "trigger": "Human approved Phase 3",
+      "output": null
+    }
+  ]
+}
